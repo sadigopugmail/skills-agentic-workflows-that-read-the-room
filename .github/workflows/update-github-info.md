@@ -11,6 +11,7 @@ engine: copilot-sdk
 network:
   allowed:
     - github
+    - awesome-copilot.github.com
 tools:
   github:
     mode: local
@@ -33,15 +34,16 @@ safe-outputs:
 
 # Update GitHub Blog Information
 
-This workflow automatically updates the GitHub info documentation with the latest posts and changelog entries from GitHub's official blog.
+This workflow automatically updates the GitHub info documentation with the latest posts and changelog entries from GitHub's official blog and relevant Awesome Copilot workflows.
 
 ## Task
 
 1. Read the existing notes from `notes/mona-notes.md` to understand any context
 2. Fetch the latest posts from https://github.blog/latest/
 3. Fetch the latest changelog updates from https://github.blog/changelog/
-4. Use the fetched information to update `site/content/github-info.md` with current, relevant GitHub announcements and changes
-5. Create a pull request with the updates for Mona to review
+4. Fetch Awesome Copilot workflows from https://awesome-copilot.github.com/workflows/
+5. Use the fetched information to update `site/content/github-info.md` with current, relevant GitHub announcements, changes, and Awesome Copilot workflows
+6. Create a pull request with the updates for Mona to review
 
 ## PR Body Guidance
 
@@ -49,13 +51,14 @@ When creating the pull request, structure the body with:
 - A brief description of what was updated
 - Section for key announcements fetched from latest blog posts
 - Section for important changelog items
-- Link back to the blog sources for reference
+- Section for relevant Awesome Copilot workflows
+- Link back to the sources for reference
 
 ## Instructions
 
-- Use web-fetch to retrieve content from the GitHub blog URLs (do not use bash or CLI commands)
+- Use web-fetch to retrieve content from the GitHub blog URLs and https://awesome-copilot.github.com/workflows/ (do not use bash or CLI commands)
 - Use GitHub MCP tools to read `notes/mona-notes.md` via repository API
-- Keep the updates focused and concise—summarize key announcements and changelog items
+- Keep the updates focused and concise—summarize key announcements, changelog items, and relevant Awesome Copilot workflows
 - Ensure the markdown formatting is clean and consistent with the existing file structure
 - When creating the pull request, include a clear summary of what was updated
 - If no significant changes are found, use `noop` to skip the pull request creation
